@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Penjualan | Gedung Manuskrip Pusdatin Al-Fatah Temboro</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1020;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.085);
+      --line: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.86);
+      --muted: rgba(255,255,255,.60);
+      --muted2: rgba(255,255,255,.45);
+      --gold: #E7D08A;
+      --gold2:#BFA35B;
+      --emerald:#2ED3A8;
+      --rose:#FF5C8A;
+      --sky:#7AB7FF;
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 24px;
+      --blur: 14px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 18% 0%, rgba(122,183,255,.14), transparent 60%),
+                  radial-gradient(900px 650px at 95% 35%, rgba(231,208,138,.12), transparent 55%),
+                  radial-gradient(700px 550px at 40% 100%, rgba(46,211,168,.10), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Subtle grain */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.08;
+      mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+      background-size:180px 180px;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    .app{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      position:sticky;
+      top:0;
+      height:100vh;
+      padding:26px 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-right: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:14px 14px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: radial-gradient(800px 250px at 10% 0%, rgba(231,208,138,.18), transparent 55%),
+                  linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: 0 12px 45px rgba(0,0,0,.35);
+    }
+
+    .logo{
+      width:44px;height:44px;
+      border-radius: 14px;
+      background: radial-gradient(22px 22px at 30% 25%, rgba(255,255,255,.35), transparent 60%),
+                  linear-gradient(135deg, rgba(231,208,138,.95), rgba(122,183,255,.75));
+      box-shadow: 0 16px 35px rgba(0,0,0,.5);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: linear-gradient(120deg, transparent 45%, rgba(255,255,255,.28), transparent 55%);
+      transform: rotate(18deg);
+      animation: sheen 6.5s var(--ease) infinite;
+    }
+    @keyframes sheen{
+      0%{transform: translateX(-30%) rotate(18deg)}
+      50%{transform: translateX(35%) rotate(18deg)}
+      100%{transform: translateX(-30%) rotate(18deg)}
+    }
+
+    .brand h1{
+      margin:0;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height:1.35;
+    }
+
+    .nav{
+      margin-top:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding:10px 6px;
+    }
+
+    .nav .item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+      cursor:pointer;
+    }
+    .nav .item:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.14);
+    }
+    .nav .item.active{
+      background: radial-gradient(600px 180px at 10% 0%, rgba(231,208,138,.17), transparent 55%),
+                  rgba(255,255,255,.06);
+      border-color: rgba(231,208,138,.28);
+    }
+
+    .item .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .chip{
+      width:34px;height:34px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      flex:0 0 auto;
+    }
+    .label{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width:0;
+    }
+    .label strong{
+      font-size:13.5px;
+      font-weight:600;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .label span{
+      font-size:12px;
+      color:var(--muted2);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .badge{
+      font-size:12px;
+      color: rgba(255,255,255,.72);
+      padding:4px 9px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+
+    .sidebarFooter{
+      margin-top:auto;
+      padding:14px 10px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.035);
+    }
+    .sidebarFooter .meta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .sidebarFooter .meta small{
+      color: var(--muted2);
+      display:block;
+      margin-top:2px;
+      font-size:11.5px;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.88);
+      background: rgba(255,255,255,.05);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(231,208,138,.30);
+      background: radial-gradient(500px 120px at 10% 0%, rgba(231,208,138,.16), transparent 55%),
+                  rgba(255,255,255,.06);
+    }
+    .btn.primary{
+      border-color: rgba(231,208,138,.45);
+      background: linear-gradient(135deg, rgba(231,208,138,.24), rgba(122,183,255,.16));
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.03);
+      border-color: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.75);
+    }
+
+    /* Main */
+    .main{
+      padding:28px 28px 34px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .titleBlock h2{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size: 26px;
+      letter-spacing:.3px;
+      line-height:1.15;
+    }
+    .titleBlock p{
+      margin:8px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height:1.35;
+    }
+
+    .tools{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      min-width: 320px;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+    .search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background: transparent;
+      color: rgba(255,255,255,.86);
+      font-size: 13.5px;
+    }
+    .search input::placeholder{color: rgba(255,255,255,.35)}
+
+    .select{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.86);
+      border-radius: 14px;
+      padding:10px 12px;
+      font-weight:600;
+      font-size:13px;
+      outline:none;
+      cursor:pointer;
+      backdrop-filter: blur(var(--blur));
+    }
+    option{background:#0b1020}
+
+    /* KPI grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap:14px;
+      margin-top: 16px;
+    }
+
+    .card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: radial-gradient(900px 260px at 10% 0%, rgba(231,208,138,.12), transparent 55%),
+                  rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .inner{padding:16px 16px 14px}
+    .card .cap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .cap .capL{
+      display:flex; align-items:center; gap:10px; min-width:0;
+    }
+    .cap h3{
+      margin:0;
+      font-size:13px;
+      color: rgba(255,255,255,.78);
+      font-weight:700;
+      letter-spacing:.2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .cap small{
+      display:block;
+      margin-top:3px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    .metric{
+      margin-top:12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .metric .value{
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .metric .sub{
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.4;
+      text-align:right;
+      max-width: 48%;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.75);
+      font-size:12px;
+      font-weight:700;
+    }
+    .dot{width:8px;height:8px;border-radius:99px;background: var(--gold); box-shadow:0 0 0 4px rgba(231,208,138,.14)}
+    .dot.sky{background:var(--sky); box-shadow:0 0 0 4px rgba(122,183,255,.14)}
+    .dot.em{background:var(--emerald); box-shadow:0 0 0 4px rgba(46,211,168,.14)}
+
+    /* Big analytics card */
+    .analytics{
+      grid-column: 1 / span 1;
+      min-height: 230px;
+    }
+    .analytics .inner{padding:16px}
+    .chartWrap{
+      margin-top:12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      padding:10px;
+    }
+    canvas{display:block; width:100%; height:150px}
+
+    /* Table area */
+    .lower{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .tableCard .inner{padding:16px}
+    .tableHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .tableHead h3{
+      margin:0;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.15px;
+    }
+    .tableHead span{
+      color: var(--muted2);
+      font-size:12.5px;
+    }
+
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      font-size: 13px;
+    }
+    thead th{
+      text-align:left;
+      font-size:12px;
+      color: rgba(255,255,255,.60);
+      font-weight:800;
+      padding: 0 10px 6px;
+      letter-spacing:.2px;
+    }
+    tbody tr{
+      background: rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    tbody td{
+      padding: 12px 10px;
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    tbody tr td:first-child{
+      border-left:1px solid rgba(255,255,255,.08);
+      border-radius: 14px 0 0 14px;
+    }
+    tbody tr td:last-child{
+      border-right:1px solid rgba(255,255,255,.08);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      font-weight:800;
+      font-size:12px;
+      color: rgba(255,255,255,.78);
+    }
+    .tag .mini{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--sky);
+      box-shadow:0 0 0 4px rgba(122,183,255,.12);
+    }
+    .tag.book .mini{background:var(--gold); box-shadow:0 0 0 4px rgba(231,208,138,.14)}
+    .tag.souvenir .mini{background:var(--emerald); box-shadow:0 0 0 4px rgba(46,211,168,.14)}
+    .tag.cafe .mini{background:var(--rose); box-shadow:0 0 0 4px rgba(255,92,138,.14)}
+
+    .money{
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .actions{
+      display:flex; gap:8px; justify-content:flex-end;
+    }
+    .iconBtn{
+      width:36px;height:36px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+    }
+    .iconBtn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(231,208,138,.25);
+    }
+
+    /* Right panel */
+    .sideCard .inner{padding:16px}
+    .sideCard h3{
+      margin:0;
+      font-size:14px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .sideCard p{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .summary{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .row strong{font-size:13px}
+    .row span{color: rgba(255,255,255,.74); font-weight:900}
+
+    .note{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px dashed rgba(231,208,138,.35);
+      background: rgba(231,208,138,.06);
+      color: rgba(255,255,255,.72);
+      font-size:12.5px;
+      line-height:1.5;
+    }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:99;
+    }
+    .modal{
+      width:min(720px, 100%);
+      border-radius: 26px;
+      border:1px solid rgba(255,255,255,.12);
+      background: radial-gradient(900px 260px at 10% 0%, rgba(231,208,138,.16), transparent 60%),
+                  rgba(15,20,40,.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.65);
+      overflow:hidden;
+    }
+    .modalHeader{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .modalHeader h3{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .modalBody{padding:16px}
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .field label{
+      font-size:12px;
+      color: rgba(255,255,255,.66);
+      font-weight:800;
+      letter-spacing:.15px;
+    }
+    .field input, .field select{
+      padding:11px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.86);
+      outline:none;
+      font-size:13px;
+      font-weight:600;
+    }
+    .field input::placeholder{color: rgba(255,255,255,.35)}
+    .field.full{grid-column: 1 / -1}
+
+    .modalFooter{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Responsive */
+    .mobileTop{
+      display:none;
+      position:sticky;
+      top:0;
+      z-index:50;
+      padding:14px 16px;
+      background: rgba(10,14,28,.55);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(18px);
+    }
+    .hamb{
+      width:44px;height:44px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+    .drawer{
+      position:fixed;
+      inset:0;
+      display:none;
+      z-index:80;
+    }
+    .drawer .backdrop{
+      position:absolute; inset:0;
+      background: rgba(0,0,0,.55);
+    }
+    .drawer .panel{
+      position:absolute;
+      top:0; left:0;
+      width:min(360px, 90vw);
+      height:100%;
+      padding:18px 16px;
+      background: rgba(15,20,40,.70);
+      border-right:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 1100px){
+      .grid{grid-template-columns: 1fr 1fr}
+      .analytics{grid-column: 1 / -1}
+      .lower{grid-template-columns: 1fr}
+      .search{min-width: 260px}
+    }
+    @media (max-width: 900px){
+      .app{grid-template-columns: 1fr}
+      .sidebar{display:none}
+      .mobileTop{display:flex; align-items:center; justify-content:space-between; gap:12px}
+      .main{padding:18px 16px 28px}
+      .search{min-width: 0; flex:1}
+      .titleBlock h2{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile top bar -->
+  <div class="mobileTop">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button class="hamb" id="openDrawer" title="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="logo" style="width:38px;height:38px;border-radius:14px"></div>
+        <div style="line-height:1.1">
+          <div style="font-weight:900; letter-spacing:.2px">Pusdatin Al-Fatah</div>
+          <div style="font-size:12px; color:rgba(255,255,255,.6)">Data Penjualan Gedung Manuskrip</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn primary" id="openModalMobile">+ Transaksi</button>
+  </div>
+
+  <!-- Drawer (mobile) -->
+  <div class="drawer" id="drawer">
+    <div class="backdrop" id="closeDrawer"></div>
+    <div class="panel">
+      <div class="brand" style="margin-bottom:12px;">
+        <div class="logo"></div>
+        <div>
+          <h1>Gedung Manuskrip</h1>
+          <p>Pusdatin Al-Fatah Temboro<br/>Dashboard Data Penjualan</p>
+        </div>
+      </div>
+
+      <div class="nav" id="navDrawer"></div>
+
+      <div class="sidebarFooter">
+        <div class="meta">
+          <div>
+            <div style="font-weight:900">Ringkasan Hari Ini</div>
+            <small id="todayLabel2">—</small>
+          </div>
+          <button class="btn ghost" id="toggleTheme2">Mode</button>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px">
+          <button class="btn primary" style="flex:1" id="openModal2">+ Transaksi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Gedung Manuskrip</h1>
+          <p>Pusdatin Al-Fatah Temboro<br/>Data Penjualan: Buku • Souvenir • Cafe</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="sidebarFooter">
+        <div class="meta">
+          <div>
+            <div style="font-weight:900">Ringkasan Hari Ini</div>
+            <small id="todayLabel">—</small>
+          </div>
+          <button class="btn ghost" id="toggleTheme">Mode</button>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px">
+          <button class="btn primary" style="flex:1" id="openModal">+ Transaksi</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="topbar">
+        <div class="titleBlock">
+          <h2>Dashboard Penjualan</h2>
+          <p>Monitoring transaksi dan performa unit usaha di <b>Gedung Manuskrip Pusdatin Al-Fatah Temboro</b> dengan tampilan premium dan rapi.</p>
+        </div>
+
+        <div class="tools">
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M21 21l-4.3-4.3m1.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" placeholder="Cari: nama produk, kasir, metode bayar, ID transaksi..." />
+          </div>
+
+          <select class="select" id="categoryFilter">
+            <option value="ALL">Semua Kategori</option>
+            <option value="BUKU">Buku</option>
+            <option value="SOUVENIR">Souvenir</option>
+            <option value="CAFE">Cafe</option>
+          </select>
+
+          <button class="btn ghost" id="exportCsv">Export CSV</button>
+          <button class="btn primary" id="openModalTop">+ Transaksi</button>
+        </div>
+      </div>
+
+      <section class="grid">
+        <!-- Analytics -->
+        <div class="card analytics">
+          <div class="inner">
+            <div class="cap">
+              <div class="capL">
+                <div class="chip">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 19V5m0 14h16" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M7 15l3-4 3 2 4-6" stroke="rgba(231,208,138,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Tren Pendapatan (7 Hari)</h3>
+                  <small>Visual ringkas untuk pemantauan cepat</small>
+                </div>
+              </div>
+              <span class="pill"><span class="dot"></span> Premium Overview</span>
+            </div>
+
+            <div class="chartWrap">
+              <canvas id="revenueChart" width="800" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 1 -->
+        <div class="card">
+          <div class="inner">
+            <div class="cap">
+              <div class="capL">
+                <div class="chip">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v20M5 7h14M5 17h14" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Total Pendapatan</h3>
+                  <small>berdasarkan filter aktif</small>
+                </div>
+              </div>
+              <span class="pill"><span class="dot em"></span> Live</span>
+            </div>
+            <div class="metric">
+              <div class="value" id="kpiRevenue">Rp 0</div>
+              <div class="sub" id="kpiRevenueSub">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="card">
+          <div class="inner">
+            <div class="cap">
+              <div class="capL">
+                <div class="chip">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 8h10M7 12h10M7 16h7" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-4 2V6a2 2 0 0 1 2-2Z" stroke="rgba(122,183,255,.9)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Jumlah Transaksi</h3>
+                  <small>aktivitas penjualan</small>
+                </div>
+              </div>
+              <span class="pill"><span class="dot sky"></span> Filtered</span>
+            </div>
+            <div class="metric">
+              <div class="value" id="kpiCount">0</div>
+              <div class="sub" id="kpiCountSub">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower">
+        <!-- Table -->
+        <div class="card tableCard">
+          <div class="inner">
+            <div class="tableHead">
+              <div>
+                <h3>Transaksi Terbaru</h3>
+                <span id="tableMeta">—</span>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <span class="pill" id="activePill"><span class="dot"></span> Semua Kategori</span>
+              </div>
+            </div>
+
+            <div style="overflow:auto; padding-bottom:4px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="min-width:110px;">ID</th>
+                    <th style="min-width:130px;">Tanggal</th>
+                    <th style="min-width:140px;">Kategori</th>
+                    <th style="min-width:220px;">Item</th>
+                    <th style="min-width:110px;">Qty</th>
+                    <th style="min-width:160px;">Metode</th>
+                    <th style="min-width:170px; text-align:right;">Total</th>
+                    <th style="min-width:140px; text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Summary -->
+        <div class="card sideCard">
+          <div class="inner">
+            <h3>Komposisi Penjualan</h3>
+            <p>Ringkasan kategori membantu menentukan fokus stok, promosi, dan strategi bundling.</p>
+
+            <div class="summary" id="summaryBox"></div>
+
+            <div class="note">
+              Tip premium: gunakan <b>bundle</b> “Buku + Souvenir” untuk pengunjung, dan <b>upsell</b> menu cafe saat jam ramai untuk menaikkan nilai transaksi rata-rata.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalHeader">
+        <h3>Tambah Transaksi</h3>
+        <button class="iconBtn" id="closeModal" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6 6 18" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modalBody">
+        <div class="form">
+          <div class="field">
+            <label>Kategori</label>
+            <select id="fCategory">
+              <option value="BUKU">Buku</option>
+              <option value="SOUVENIR">Souvenir</option>
+              <option value="CAFE">Cafe</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Tanggal</label>
+            <input id="fDate" type="date"/>
+          </div>
+
+          <div class="field full">
+            <label>Nama Item</label>
+            <input id="fItem" type="text" placeholder="Contoh: Buku Manuskrip Jilid I / Gantungan Kunci / Kopi Susu" />
+          </div>
+
+          <div class="field">
+            <label>Qty</label>
+            <input id="fQty" type="number" min="1" value="1"/>
+          </div>
+
+          <div class="field">
+            <label>Harga Satuan (Rp)</label>
+            <input id="fPrice" type="number" min="0" step="500" placeholder="Contoh: 35000"/>
+          </div>
+
+          <div class="field">
+            <label>Metode Pembayaran</label>
+            <select id="fPay">
+              <option value="TUNAI">Tunai</option>
+              <option value="QRIS">QRIS</option>
+              <option value="TRANSFER">Transfer</option>
+              <option value="KARTU">Kartu</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Kasir / Petugas</label>
+            <input id="fCashier" type="text" placeholder="Nama petugas"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="modalFooter">
+        <button class="btn ghost" id="cancelModal">Batal</button>
+        <button class="btn primary" id="saveTx">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Demo dataset ----------
+    let transactions = [
+      { id:"GM-2401", date:"2026-03-01", category:"BUKU", item:"Buku Manuskrip: Sejarah & Kajian", qty:1, price:75000, pay:"QRIS", cashier:"Amin", },
+      { id:"GM-2402", date:"2026-03-01", category:"CAFE", item:"Kopi Susu Al-Fatah", qty:2, price:15000, pay:"TUNAI", cashier:"Siti", },
+      { id:"GM-2403", date:"2026-03-02", category:"SOUVENIR", item:"Gantungan Kunci Kaligrafi", qty:3, price:12000, pay:"QRIS", cashier:"Amin", },
+      { id:"GM-2404", date:"2026-03-02", category:"CAFE", item:"Teh Rempah Hangat", qty:2, price:12000, pay:"TRANSFER", cashier:"Siti", },
+      { id:"GM-2405", date:"2026-03-03", category:"BUKU", item:"Buku Panduan Perawatan Manuskrip", qty:1, price:68000, pay:"KARTU", cashier:"Ridho", },
+      { id:"GM-2406", date:"2026-03-03", category:"SOUVENIR", item:"Totebag Gedung Manuskrip", qty:1, price:45000, pay:"QRIS", cashier:"Ridho", },
+      { id:"GM-2407", date:"2026-03-04", category:"CAFE", item:"Roti Panggang Madu", qty:2, price:18000, pay:"TUNAI", cashier:"Siti", },
+      { id:"GM-2408", date:"2026-03-04", category:"BUKU", item:"Buku Manuskrip Jilid II", qty:1, price:82000, pay:"QRIS", cashier:"Amin", },
+      { id:"GM-2409", date:"2026-03-05", category:"SOUVENIR", item:"Pin Emblem Al-Fatah", qty:2, price:15000, pay:"TUNAI", cashier:"Ridho", },
+      { id:"GM-2410", date:"2026-03-05", category:"CAFE", item:"Es Kopi Aren", qty:2, price:18000, pay:"QRIS", cashier:"Siti", },
+    ];
+
+    // ---------- Helpers ----------
+    const rupiah = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', maximumFractionDigits:0 }).format(n);
+    const fmtDate = (iso) => {
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+    };
+    const sum = (arr, fn) => arr.reduce((a,x)=>a+fn(x),0);
+
+    // ---------- UI elements ----------
+    const tbody = document.getElementById('tbody');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+
+    const kpiRevenue = document.getElementById('kpiRevenue');
+    const kpiCount = document.getElementById('kpiCount');
+    const kpiRevenueSub = document.getElementById('kpiRevenueSub');
+    const kpiCountSub = document.getElementById('kpiCountSub');
+    const tableMeta = document.getElementById('tableMeta');
+    const activePill = document.getElementById('activePill');
+    const summaryBox = document.getElementById('summaryBox');
+
+    // Modal
+    const modalOverlay = document.getElementById('modalOverlay');
+    const openModalBtns = [
+      document.getElementById('openModal'),
+      document.getElementById('openModalTop'),
+      document.getElementById('openModalMobile'),
+      document.getElementById('openModal2'),
+    ].filter(Boolean);
+
+    const closeModalBtn = document.getElementById('closeModal');
+    const cancelModalBtn = document.getElementById('cancelModal');
+    const saveTxBtn = document.getElementById('saveTx');
+
+    // Form fields
+    const fCategory = document.getElementById('fCategory');
+    const fDate = document.getElementById('fDate');
+    const fItem = document.getElementById('fItem');
+    const fQty = document.getElementById('fQty');
+    const fPrice = document.getElementById('fPrice');
+    const fPay = document.getElementById('fPay');
+    const fCashier = document.getElementById('fCashier');
+
+    // Theme toggle
+    const toggleTheme = document.getElementById('toggleTheme');
+    const toggleTheme2 = document.getElementById('toggleTheme2');
+
+    // Drawer
+    const drawer = document.getElementById('drawer');
+    const openDrawer = document.getElementById('openDrawer');
+    const closeDrawer = document.getElementById('closeDrawer');
+    const nav = document.getElementById('nav');
+    const navDrawer = document.getElementById('navDrawer');
+
+    // Today label
+    const todayLabel = document.getElementById('todayLabel');
+    const todayLabel2 = document.getElementById('todayLabel2');
+
+    const navItems = [
+      { key:"ALL", name:"Dashboard Utama", desc:"Ringkasan pendapatan & transaksi", icon:"grid", badge:"Live" },
+      { key:"BUKU", name:"Penjualan Buku", desc:"Katalog & transaksi buku", icon:"book", badge:"Buku" },
+      { key:"SOUVENIR", name:"Penjualan Souvenir", desc:"Merchandise & oleh-oleh", icon:"gift", badge:"Souvenir" },
+      { key:"CAFE", name:"Penjualan Cafe", desc:"Menu & transaksi cafe", icon:"cup", badge:"Cafe" },
+    ];
+
+    function iconSvg(type){
+      if(type==="book") return `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 0-2 2V4Z" stroke="rgba(231,208,138,.95)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M6 4h-1a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h1" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      if(type==="gift") return `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M20 12v10H4V12" stroke="rgba(46,211,168,.95)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 7H2v5h20V7Z" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 22V7" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z" stroke="rgba(46,211,168,.95)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 7h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z" stroke="rgba(46,211,168,.95)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`;
+      if(type==="cup") return `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M6 8h10v6a5 5 0 0 1-5 5H9a3 3 0 0 1-3-3V8Z" stroke="rgba(255,92,138,.95)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 9h2a3 3 0 1 1 0 6h-2" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 22h12" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      return `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"
+            stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`;
+    }
+
+    function renderNav(target){
+      target.innerHTML = "";
+      navItems.forEach(it=>{
+        const el = document.createElement("div");
+        el.className = "item" + (categoryFilter.value===it.key ? " active" : "");
+        el.innerHTML = `
+          <div class="left">
+            <div class="chip">${iconSvg(it.icon)}</div>
+            <div class="label">
+              <strong>${it.name}</strong>
+              <span>${it.desc}</span>
+            </div>
+          </div>
+          <div class="badge">${it.badge}</div>
+        `;
+        el.addEventListener("click", ()=>{
+          categoryFilter.value = it.key;
+          applyFilters();
+          renderNav(nav);
+          renderNav(navDrawer);
+          closeDrawerFn();
+        });
+        target.appendChild(el);
+      });
+    }
+
+    function categoryLabel(cat){
+      if(cat==="BUKU") return "Buku";
+      if(cat==="SOUVENIR") return "Souvenir";
+      if(cat==="CAFE") return "Cafe";
+      return "Semua Kategori";
+    }
+
+    function tagClass(cat){
+      if(cat==="BUKU") return "tag book";
+      if(cat==="SOUVENIR") return "tag souvenir";
+      if(cat==="CAFE") return "tag cafe";
+      return "tag";
+    }
+
+    function dotMini(cat){
+      return `<span class="mini"></span>`;
+    }
+
+    function txTotal(t){ return t.qty * t.price; }
+
+    // Filtering
+    let filtered = [...transactions];
+
+    function applyFilters(){
+      const q = (searchInput.value || "").toLowerCase().trim();
+      const cat = categoryFilter.value;
+
+      filtered = transactions.filter(t=>{
+        const blob = `${t.id} ${t.date} ${t.category} ${t.item} ${t.pay} ${t.cashier}`.toLowerCase();
+        const matchQ = q ? blob.includes(q) : true;
+        const matchC = (cat==="ALL") ? true : (t.category===cat);
+        return matchQ && matchC;
+      });
+
+      // sort latest date desc, then id desc
+      filtered.sort((a,b)=> (b.date.localeCompare(a.date)) || (b.id.localeCompare(a.id)));
+
+      renderTable();
+      renderKPIs();
+      renderSummary();
+      updatePill();
+      drawChart();
+    }
+
+    function updatePill(){
+      activePill.innerHTML = `<span class="dot"></span> ${categoryLabel(categoryFilter.value)}`;
+      tableMeta.textContent = `${filtered.length} transaksi ditampilkan`;
+    }
+
+    function renderTable(){
+      tbody.innerHTML = "";
+      filtered.forEach(t=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><b>${t.id}</b></td>
+          <td>${fmtDate(t.date)}</td>
+          <td><span class="${tagClass(t.category)}">${dotMini(t.category)} ${categoryLabel(t.category)}</span></td>
+          <td>${t.item}<div style="color:rgba(255,255,255,.45); font-size:12px; margin-top:3px">Kasir: <b style="color:rgba(255,255,255,.75)">${t.cashier}</b></div></td>
+          <td>${t.qty}</td>
+          <td>${t.pay}</td>
+          <td style="text-align:right" class="money">${rupiah(txTotal(t))}</td>
+          <td style="text-align:right">
+            <div class="actions">
+              <button class="iconBtn" title="Duplikasi" data-act="dup" data-id="${t.id}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 9h11v11H9V9Z" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M4 15H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="rgba(231,208,138,.9)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="iconBtn" title="Hapus" data-act="del" data-id="${t.id}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7h16" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M10 11v7M14 11v7" stroke="rgba(255,92,138,.95)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 7l1 14h10l1-14" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M9 7V4h6v3" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("button[data-act]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-id");
+          const act = btn.getAttribute("data-act");
+          if(act==="del"){
+            transactions = transactions.filter(x=>x.id!==id);
+            applyFilters();
+          } else if(act==="dup"){
+            const src = transactions.find(x=>x.id===id);
+            if(!src) return;
+            const newId = nextId();
+            transactions.push({ ...src, id:newId });
+            applyFilters();
+          }
+        });
+      });
+    }
+
+    function renderKPIs(){
+      const totalRevenue = sum(filtered, txTotal);
+      const count = filtered.length;
+
+      kpiRevenue.textContent = rupiah(totalRevenue);
+      kpiCount.textContent = String(count);
+
+      // Subtext: average transaction + top pay method
+      const avg = count ? Math.round(totalRevenue / count) : 0;
+
+      const payMap = {};
+      filtered.forEach(t=> payMap[t.pay] = (payMap[t.pay]||0) + txTotal(t));
+      const topPay = Object.entries(payMap).sort((a,b)=>b[1]-a[1])[0];
+
+      kpiRevenueSub.textContent = count ? `Rata-rata transaksi: ${rupiah(avg)} • Metode dominan: ${topPay ? topPay[0] : "-"}` : "—";
+      kpiCountSub.textContent = count ? `Terakhir: ${fmtDate(filtered[0].date)} • Item terbaru: ${filtered[0].item}` : "—";
+    }
+
+    function renderSummary(){
+      const cats = ["BUKU","SOUVENIR","CAFE"];
+      const totals = {};
+      cats.forEach(c=> totals[c]=0);
+      filtered.forEach(t=> totals[t.category] += txTotal(t));
+
+      summaryBox.innerHTML = "";
+      const overall = sum(Object.values(totals), x=>x) || 1;
+
+      cats.forEach(c=>{
+        const pct = Math.round((totals[c] / overall) * 100);
+        const row = document.createElement("div");
+        row.className="row";
+        row.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <strong>${categoryLabel(c)}</strong>
+            <span style="color:rgba(255,255,255,.55); font-weight:700; font-size:12px">${pct}% dari pendapatan</span>
+          </div>
+          <span>${rupiah(totals[c])}</span>
+        `;
+        summaryBox.appendChild(row);
+      });
+    }
+
+    // Chart (simple canvas line)
+    function drawChart(){
+      const canvas = document.getElementById("revenueChart");
+      const ctx = canvas.getContext("2d");
+
+      // HiDPI scaling
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.clientWidth || 800;
+      const cssH = canvas.clientHeight || 150;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.scale(dpr, dpr);
+
+      const pad = 14;
+      const W = cssW, H = cssH;
+      ctx.clearRect(0,0,W,H);
+
+      // build last 7 days series
+      const all = (categoryFilter.value==="ALL") ? transactions : transactions.filter(t=>t.category===categoryFilter.value);
+
+      const days = [];
+      const now = new Date();
+      for(let i=6;i>=0;i--){
+        const d = new Date(now);
+        d.setDate(now.getDate()-i);
+        const iso = d.toISOString().slice(0,10);
+        days.push(iso);
+      }
+
+      const series = days.map(d=>{
+        const dayTx = all.filter(t=>t.date===d);
+        return sum(dayTx, txTotal);
+      });
+
+      const maxV = Math.max(...series, 1);
+      const minV = 0;
+
+      // grid lines
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1;
+      for(let i=0;i<4;i++){
+        const y = pad + (H - pad*2) * (i/3);
+        ctx.strokeStyle = "rgba(255,255,255,.10)";
+        ctx.beginPath();
+        ctx.moveTo(pad, y);
+        ctx.lineTo(W-pad, y);
+        ctx.stroke();
+      }
+
+      // path
+      const stepX = (W - pad*2) / (series.length-1);
+      const mapY = (v)=> pad + (H - pad*2) * (1 - (v - minV) / (maxV - minV));
+
+      // glow
+      ctx.strokeStyle = "rgba(231,208,138,.35)";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      series.forEach((v,idx)=>{
+        const x = pad + stepX*idx;
+        const y = mapY(v);
+        if(idx===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+
+      // main line
+      ctx.strokeStyle = "rgba(231,208,138,.95)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      series.forEach((v,idx)=>{
+        const x = pad + stepX*idx;
+        const y = mapY(v);
+        if(idx===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+
+      // points
+      series.forEach((v,idx)=>{
+        const x = pad + stepX*idx;
+        const y = mapY(v);
+        ctx.fillStyle = "rgba(231,208,138,.95)";
+        ctx.beginPath();
+        ctx.arc(x,y,3.2,0,Math.PI*2);
+        ctx.fill();
+      });
+
+      // labels (minimal)
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.font = "12px Inter";
+      ctx.fillText("7 Hari Terakhir", pad, 14);
+      ctx.fillStyle = "rgba(255,255,255,.40)";
+      ctx.fillText("Max: " + rupiah(maxV), W - pad - ctx.measureText("Max: " + rupiah(maxV)).width, 14);
+    }
+
+    // ID generator
+    function nextId(){
+      const nums = transactions.map(t=> parseInt(t.id.split("-")[1],10)).filter(n=>!isNaN(n));
+      const next = (Math.max(...nums, 2400) + 1);
+      return "GM-" + String(next);
+    }
+
+    // Modal controls
+    function openModalFn(){
+      modalOverlay.style.display = "flex";
+      modalOverlay.setAttribute("aria-hidden","false");
+      // default date = today
+      const todayIso = new Date().toISOString().slice(0,10);
+      fDate.value = todayIso;
+      fItem.value = "";
+      fQty.value = 1;
+      fPrice.value = "";
+      fPay.value = "QRIS";
+      fCashier.value = "";
+      fCategory.value = (categoryFilter.value==="ALL" ? "BUKU" : categoryFilter.value);
+      setTimeout(()=> fItem.focus(), 60);
+    }
+    function closeModalFn(){
+      modalOverlay.style.display = "none";
+      modalOverlay.setAttribute("aria-hidden","true");
+    }
+
+    openModalBtns.forEach(b=> b && b.addEventListener("click", openModalFn));
+    closeModalBtn.addEventListener("click", closeModalFn);
+    cancelModalBtn.addEventListener("click", closeModalFn);
+    modalOverlay.addEventListener("click", (e)=>{ if(e.target===modalOverlay) closeModalFn(); });
+
+    saveTxBtn.addEventListener("click", ()=>{
+      const item = fItem.value.trim();
+      const cashier = fCashier.value.trim();
+      const price = Number(fPrice.value);
+      const qty = Number(fQty.value);
+
+      if(!item || !cashier || !fDate.value || !price || qty < 1){
+        alert("Lengkapi data: tanggal, item, qty, harga satuan, kasir.");
+        return;
+      }
+
+      transactions.push({
+        id: nextId(),
+        date: fDate.value,
+        category: fCategory.value,
+        item,
+        qty,
+        price,
+        pay: fPay.value,
+        cashier
+      });
+
+      closeModalFn();
+      applyFilters();
+    });
+
+    // Drawer controls
+    function openDrawerFn(){ drawer.style.display="block"; }
+    function closeDrawerFn(){ drawer.style.display="none"; }
+    if(openDrawer) openDrawer.addEventListener("click", openDrawerFn);
+    if(closeDrawer) closeDrawer.addEventListener("click", closeDrawerFn);
+
+    // Export CSV
+    document.getElementById("exportCsv").addEventListener("click", ()=>{
+      const rows = [
+        ["id","date","category","item","qty","price","pay","cashier","total"],
+        ...filtered.map(t=>[
+          t.id, t.date, t.category, t.item, t.qty, t.price, t.pay, t.cashier, txTotal(t)
+        ])
+      ];
+
+      const csv = rows.map(r=> r.map(v=>{
+        const s = String(v ?? "");
+        return (s.includes(",") || s.includes('"') || s.includes("\n")) ? `"${s.replaceAll('"','""')}"` : s;
+      }).join(",")).join("\n");
+
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data-penjualan-gedung-manuskrip.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Theme (simple: invert background intensity)
+    let luxMode = true;
+    function setTheme(){
+      // Lux: default; Dark-elegant: slightly flatter
+      if(luxMode){
+        document.documentElement.style.setProperty("--bg0", "#070A12");
+        document.documentElement.style.setProperty("--bg1", "#0B1020");
+        document.documentElement.style.setProperty("--card", "rgba(255,255,255,.06)");
+        document.documentElement.style.setProperty("--card2", "rgba(255,255,255,.085)");
+      }else{
+        document.documentElement.style.setProperty("--bg0", "#05060B");
+        document.documentElement.style.setProperty("--bg1", "#060819");
+        document.documentElement.style.setProperty("--card", "rgba(255,255,255,.05)");
+        document.documentElement.style.setProperty("--card2", "rgba(255,255,255,.075)");
+      }
+    }
+    function toggleThemeFn(){ luxMode = !luxMode; setTheme(); }
+    if(toggleTheme) toggleTheme.addEventListener("click", toggleThemeFn);
+    if(toggleTheme2) toggleTheme2.addEventListener("click", toggleThemeFn);
+
+    // Inputs
+    searchInput.addEventListener("input", applyFilters);
+    categoryFilter.addEventListener("change", ()=>{
+      renderNav(nav);
+      renderNav(navDrawer);
+      applyFilters();
+    });
+
+    // Today label
+    function setTodayLabel(){
+      const now = new Date();
+      const s = now.toLocaleDateString('id-ID', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+      if(todayLabel) todayLabel.textContent = s;
+      if(todayLabel2) todayLabel2.textContent = s;
+    }
+
+    // Init
+    setTodayLabel();
+    renderNav(nav);
+    renderNav(navDrawer);
+    applyFilters();
+
+    // Redraw chart on resize
+    window.addEventListener("resize", ()=> drawChart());
+  </script>
+</body>
+</html>
